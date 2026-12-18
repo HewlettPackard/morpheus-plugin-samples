@@ -130,6 +130,28 @@ Three levels of validation:
 2. **Wizard-level**: Each WizardProvider validates cross-form data
 3. **Orchestration-level**: The OrchestrationProvider validates the complete workflow
 
+### Conditional Option Editability
+
+`FormValidationWizardProvider` demonstrates `OptionType.enableOnCode` on the Notification
+Address field. The `Enable Notifications` checkbox controls both its editability and whether
+it is required:
+
+```groovy
+new OptionType(
+    code: 'fv-notificationAddress',
+    fieldName: 'notificationAddress',
+    fieldContext: 'config',
+    inputType: OptionType.InputType.TEXT,
+    requireOnCode: 'config.enableNotifications:on',
+    enableOnCode: 'config.enableNotifications:on',
+)
+```
+
+When notifications are enabled, the address can be edited and is required. When they are
+disabled, the address is read-only and optional. The field remains visible; use
+`visibleOnCode` separately if it should also be hidden. `enableOnCode` uses the same
+condition-expression format as `requireOnCode` and `visibleOnCode`.
+
 ## Building the Plugin
 
 ```bash
