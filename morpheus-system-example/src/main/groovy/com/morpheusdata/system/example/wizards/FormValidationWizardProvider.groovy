@@ -14,9 +14,11 @@ import com.morpheusdata.response.ServiceResponse
  *
  * 1. Field groups with a group <b>title</b> ({@code name}) and a group-level
  *    <b>description</b> that renders beneath the title.
- * 2. Form field validations: {@code required}, {@code minLength}/{@code maxLength},
+ * 2. Form field validations and conditional behavior: {@code required},
+ *    {@code minLength}/{@code maxLength},
  *    {@code minVal}/{@code maxVal}, regex validation via {@code verifyPattern},
- *    conditional requirement via {@code requireOnCode}, plus server-side
+ *    conditional requirement via {@code requireOnCode}, conditional editability
+ *    via {@code enableOnCode}, plus server-side
  *    validation in {@link #validateWizard(Map, Map)} using {@link FormErrors}
  *    that surfaces field-level errors in the UI when expected values are missing
  *    or invalid.
@@ -192,7 +194,7 @@ class FormValidationWizardProvider extends com.morpheusdata.system.example.BaseP
                 defaultValue: 'off',
                 displayOrder: 3
             ),
-            // required only when notifications are enabled (conditional requirement)
+            // Editable and required only when notifications are enabled.
             new OptionType(
                 code: 'fv-notificationAddress',
                 name: 'Notification Address',
@@ -201,8 +203,9 @@ class FormValidationWizardProvider extends com.morpheusdata.system.example.BaseP
                 fieldContext: 'config',
                 inputType: OptionType.InputType.TEXT,
                 requireOnCode: 'config.enableNotifications:on',
+                enableOnCode: 'config.enableNotifications:on',
                 verifyPattern: '^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$',
-                helpText: 'Required when notifications are enabled',
+                helpText: 'Editable and required when notifications are enabled',
                 displayOrder: 4
             )
         ]
